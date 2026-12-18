@@ -10,9 +10,10 @@ public class UpgradeManager : MonoBehaviour
 
 
     //keep in mind that any additions to this will need to be reflected i nthe AddUpgrad and RemoveUpgrade methods
-    #region Upgrade Lists & Fields 
+
     private List<BlockUpgrade> blockUpgrades = new();
 
+    #region old system - Upgrade Lists & Fields
     //Stats
     private List<IStatUpgrade> statUpgrades = new();
 
@@ -46,10 +47,10 @@ public class UpgradeManager : MonoBehaviour
     //GetHit
     private List<IGetHitUpgrade> getHitUpgrades = new();
 
-    #endregion 
+    #endregion
 
     //New upgrades - these have not got the proper add/remove functionality yet
-
+    #region New Upgrades
     private ISearchReplacementUpgrade searchReplacementUpgrade;
     public ISearchReplacementUpgrade GetSearchReplacementUpgrade()
     {
@@ -126,6 +127,8 @@ public class UpgradeManager : MonoBehaviour
     }
 
 
+    #endregion
+
     private void OnEnable()
     {
         TurnManager.Instance.OnTurnStarted += CheckTurnStartUpgrades;
@@ -145,15 +148,6 @@ public class UpgradeManager : MonoBehaviour
         blockController = GetComponent<BlockController>();
 
 
-        // Test for upgrades
-        //AddUpgrade(new TrampleUpgrade());
-        //AddUpgrade(new BetrayalUpgrade());
-        //AddUpgrade(new MortarUpgrade());
-        //AddUpgrade(new OnlyHitAllyUpgrade()); 
-        //AddUpgrade(new AttackDelayUpgrade()); 
-        //AddUpgrade(new RetalliateUpgrade()); 
-        //AddUpgrade(new MomentumUpgrade()); 
-        //AddUpgrade(new FragileUpgrade()); 
     }
 
 
@@ -162,6 +156,10 @@ public class UpgradeManager : MonoBehaviour
         blockUpgrades.Add(upgrade);
         upgrade.BlockController = blockController;
 
+
+        #region old system
+        
+        
         // I am not using a switch statement becuase I am planning for upgrades to be able to be multiple types, so every one needs to be checked per upgrade
 
         if (upgrade is ITurnStartUpgrade turnStartUpgrade)
@@ -228,14 +226,15 @@ public class UpgradeManager : MonoBehaviour
             getHitUpgrades.Add(getHitUpgrade);
         }
 
+        
 
+        #endregion
 
         // New upgrade system - there has to be a better way than manually doing this
 
-        if(upgrade is ISearchReplacementUpgrade searchRep)
+        if (upgrade is ISearchReplacementUpgrade searchRep)
         {
             searchReplacementUpgrade = searchRep;
-
         }
 
         if(upgrade is ISearchModifierUpgrade searchMod)
@@ -298,6 +297,96 @@ public class UpgradeManager : MonoBehaviour
     }
 
 
+    public void RemoveUpgrade(BlockUpgrade upgrade)
+    {
+        blockUpgrades.Remove(upgrade);
+
+        if (upgrade is ISearchReplacementUpgrade searchRep)
+        {
+            searchReplacementUpgrade = null;
+        }
+
+        if (upgrade is ISearchModifierUpgrade searchMod)
+        {
+            searchModifierUpgrades.Remove(searchMod);
+        }
+
+        if (upgrade is IEligibilityUpgrade eligMod)
+        {
+            eligibilityUpgrades.Remove(eligMod);
+        }
+
+
+        if (upgrade is ISelectionSortUpgrade selSortMod)
+        {
+            selectionSortUpgrade = null;
+        }
+
+        if (upgrade is ISelectionCountUpgrade selCountMod)
+        {
+            selectionCountUpgrades.Remove(selCountMod);
+        }
+
+        if (upgrade is ITargetModifierUpgrade targetMod)
+        {
+            targetModifierUpgrades.Remove(targetMod);
+        }
+
+
+        if (upgrade is IHitConditionUpgrade hitCondition)
+        {
+            hitConditionUpgrades.Remove(hitCondition);
+        }
+
+        if (upgrade is IHitModifierUpgrade hitMod)
+        {
+            hitModifierUpgrades.Remove(hitMod);
+        }
+
+        if (upgrade is IReceiveHitModifierUpgrade receiveHitMod)
+        {
+            receiveHitModifierUpgrades.Remove(receiveHitMod);
+        }
+
+        if (upgrade is IHitOutcomeModifierUpgrade hitOutcomeMod)
+        {
+            if (hitOutcomeMod.applyOnAttack)
+            {
+                attackerHitOutcomeModifierUpgrades.Remove(hitOutcomeMod);
+            }
+
+            if (hitOutcomeMod.applyOnDefend)
+            {
+                defenderHitOutcomeModifierUpgrades.Remove(hitOutcomeMod);
+            }
+
+        }
+
+
+    }
+
+
+    public void RemoveAllUpgrades()
+    {
+
+        searchReplacementUpgrade = null;
+        searchModifierUpgrades.Clear();
+        eligibilityUpgrades.Clear();
+        selectionSortUpgrade = null;
+        selectionCountUpgrades.Clear();
+        targetModifierUpgrades.Clear();
+        hitConditionUpgrades.Clear();
+        hitModifierUpgrades.Clear();
+        receiveHitModifierUpgrades.Clear();
+        attackerHitOutcomeModifierUpgrades.Clear();
+        defenderHitOutcomeModifierUpgrades.Clear();
+
+
+    }
+
+
+    #region Old system
+    /*
     public void RemoveUpgrade(BlockUpgrade upgrade)
     {
         if (!blockUpgrades.Contains(upgrade)) // if the upgrade is not in the list of upgrades then return
@@ -375,7 +464,7 @@ public class UpgradeManager : MonoBehaviour
 
     }
 
-
+    */
 
     public void CheckTurnStartUpgrades(GameTypes.Turn turn)
     {
@@ -385,7 +474,7 @@ public class UpgradeManager : MonoBehaviour
             {
                 turnStartUpgrade.TurnStartBehaviour(turn);
             }
-            
+
         }
     }
 
@@ -481,7 +570,7 @@ public class UpgradeManager : MonoBehaviour
 
         }
 
-        
+
 
 
         return true; // if it gets to this point, that means that none of the checks in the upgrades have failed
@@ -507,5 +596,9 @@ public class UpgradeManager : MonoBehaviour
             }
         }
     }
+
+
+        
+    #endregion
 
 }

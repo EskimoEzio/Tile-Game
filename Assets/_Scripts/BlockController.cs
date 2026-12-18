@@ -115,6 +115,7 @@ public class BlockController : MonoBehaviour
 
     IEnumerator PlaceBehaviour() //Place shake, check place upgrades and move to targeting
     {
+        #region Visuals
 
         float shakeDuration = 0.1f + BlockProperties.TotalPower * 0.0025f;
         float magnitude = 0.05f + BlockProperties.TotalPower * 0.004f;
@@ -137,6 +138,7 @@ public class BlockController : MonoBehaviour
 
             yield return null;
         }
+        #endregion
 
         transform.localPosition = originalPos;
 

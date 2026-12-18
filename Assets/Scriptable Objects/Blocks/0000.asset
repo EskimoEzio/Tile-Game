@@ -17,16 +17,10 @@ MonoBehaviour:
   PowerValues: 00000000000000000000000000000000
   attackRange: 1
   DefaultUpgrades:
-  - rid: 2704476804372234326
-  - rid: 2704476804372234327
+  - rid: 7562644516662673479
   references:
     version: 2
     RefIds:
-    - rid: 2704476804372234326
-      type: {class: SuperFragileUpgrade, ns: , asm: Assembly-CSharp}
+    - rid: 7562644516662673479
+      type: {class: Fragile2Upgrade, ns: , asm: Assembly-CSharp}
       data: 
-    - rid: 2704476804372234327
-      type: {class: EvolveUpgrade, ns: , asm: Assembly-CSharp}
-      data:
-        turnDelay: 2
-        evolveBlockData: {fileID: 11400000, guid: 1146c90e922734a488fd1aa7d8ff12f6, type: 2}
