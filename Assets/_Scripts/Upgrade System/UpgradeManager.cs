@@ -14,6 +14,8 @@ public class UpgradeManager : MonoBehaviour
     private List<BlockUpgrade> blockUpgrades = new();
 
     #region old system - Upgrade Lists & Fields
+    /*
+
     //Stats
     private List<IStatUpgrade> statUpgrades = new();
 
@@ -46,7 +48,7 @@ public class UpgradeManager : MonoBehaviour
 
     //GetHit
     private List<IGetHitUpgrade> getHitUpgrades = new();
-
+    */
     #endregion
 
     //New upgrades - these have not got the proper add/remove functionality yet
@@ -131,14 +133,14 @@ public class UpgradeManager : MonoBehaviour
 
     private void OnEnable()
     {
-        TurnManager.Instance.OnTurnStarted += CheckTurnStartUpgrades;
-        TurnManager.Instance.OnTurnEnded += CheckTurnEndUpgrades;
+        //TurnManager.Instance.OnTurnStarted += CheckTurnStartUpgrades;
+        //TurnManager.Instance.OnTurnEnded += CheckTurnEndUpgrades;
     }
 
     private void OnDisable()
     {
-        TurnManager.Instance.OnTurnStarted -= CheckTurnStartUpgrades;
-        TurnManager.Instance.OnTurnEnded -= CheckTurnEndUpgrades;
+        //TurnManager.Instance.OnTurnStarted -= CheckTurnStartUpgrades;
+        //TurnManager.Instance.OnTurnEnded -= CheckTurnEndUpgrades;
     }
 
 
@@ -158,7 +160,7 @@ public class UpgradeManager : MonoBehaviour
 
 
         #region old system
-        
+        /*
         
         // I am not using a switch statement becuase I am planning for upgrades to be able to be multiple types, so every one needs to be checked per upgrade
 
@@ -227,7 +229,7 @@ public class UpgradeManager : MonoBehaviour
         }
 
         
-
+        */
         #endregion
 
         // New upgrade system - there has to be a better way than manually doing this
@@ -464,7 +466,7 @@ public class UpgradeManager : MonoBehaviour
 
     }
 
-    */
+    
 
     public void CheckTurnStartUpgrades(GameTypes.Turn turn)
     {
@@ -597,8 +599,9 @@ public class UpgradeManager : MonoBehaviour
         }
     }
 
+    */
 
-        
     #endregion
+
 
 }

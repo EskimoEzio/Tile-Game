@@ -153,6 +153,8 @@ public class BlockController : MonoBehaviour
     }
 
 
+    // Old system attack functions
+    /*
     public void Target() // This is the targeting step, it will be triggered by an event
     {
         upgradeManager.CheckTargetReplacementUpgrades(); // if there is a replacement upgrade, do that instead
@@ -170,7 +172,7 @@ public class BlockController : MonoBehaviour
         }
     }
 
-
+   
     public void BaseTarget() // this resets the targetsAndDirections list then adds the targets (the adjacent blocks within attack range)
     {
         targetsAndDirections = new(); //this has to be a list of tuples, becuase i may eventually want to have functionality which which would require non unique keys which cant be don in a dictionary. 
@@ -212,7 +214,7 @@ public class BlockController : MonoBehaviour
         }
 
     }
-
+   
 
 
     /// <summary>
@@ -292,7 +294,7 @@ public class BlockController : MonoBehaviour
         upgradeManager.CheckGetHitUpgrades(false ,isCaptured, attackPower, defendingDir, attacker);
         return isCaptured;
     }
-
+    */
 
     /// <summary>
     /// Break the block, removing it from the board and putting it in the graveyard

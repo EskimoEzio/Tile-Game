@@ -36,7 +36,7 @@ public class AttackDelayUpgrade : BlockUpgrade, IPlaceUpgrade, ITurnStartUpgrade
 
         if (remainingTurns <= 0)
         {
-            BlockController.Target();  // by default when the delay is over, it will continue to targeting (followed by attacking)
+            //BlockController.Target();  // by default when the delay is over, it will continue to targeting (followed by attacking)
             isCurrentlyTrackingTurnStart = false;
             
         }

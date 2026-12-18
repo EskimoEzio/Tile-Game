@@ -22,7 +22,7 @@ public class RetalliateUpgrade : BlockUpgrade, IGetHitUpgrade, ITurnStartUpgrade
         //Debug.Log(BlockController.BlockData.Sprite.name + " got hit at: " + Time.realtimeSinceStartupAsDouble);
         //Debug.Log(BlockController.BlockData.Sprite.name + " retalliates against " + attacker.BlockData.Sprite.name);
 
-        BlockController.BaseAttack(attacker, defendDir); //it runs the attack code which limits what it can hhit back, but also allows it to activate any Attack upgrades
+        //BlockController.BaseAttack(attacker, defendDir); //it runs the attack code which limits what it can hhit back, but also allows it to activate any Attack upgrades
 
     }
 

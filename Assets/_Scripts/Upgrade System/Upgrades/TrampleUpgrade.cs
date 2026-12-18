@@ -33,7 +33,7 @@ public class TrampleUpgrade : BlockUpgrade, IOnHitUpgrade
 
         if (GridManager.Instance.Tiles[targetLocation].TileContents.TryGetComponent<BlockController>(out BlockController targetBlockController))
         {
-            BlockController.BaseAttack(targetBlockController, attackDir, excessPower);
+            //BlockController.BaseAttack(targetBlockController, attackDir, excessPower);
         }
 
 
