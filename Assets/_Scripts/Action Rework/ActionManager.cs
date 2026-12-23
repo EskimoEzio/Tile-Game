@@ -246,10 +246,45 @@ public class ActionManager : MonoBehaviour
         }
     }
 
+
+    Dictionary<BlockController, HitResolutionInfo> ResolveConflictingHitResults(AttackInfo attackInfo)
+    {
+        Dictionary<BlockController, HitResolutionInfo> finalHitResults = new Dictionary<BlockController, HitResolutionInfo>();
+
+        foreach(HitResolutionInfo hit in attackInfo.PendingHitResults)
+        {
+
+            if (!hit.HitResultInfo.HitOccurred)
+            {
+                continue;
+            }
+
+            BlockController defender = hit.HitInfo.Defender;
+
+            if (!finalHitResults.ContainsKey(defender)) // if it is not already in the dictionary add it
+            {
+                finalHitResults.Add(defender, hit);
+            }
+            else
+            {
+                HitResolutionInfo existinghit = finalHitResults[defender];
+
+                if(GetHitOutcomePriority(hit.HitResultInfo.FinalOutcome) > GetHitOutcomePriority(existinghit.HitResultInfo.FinalOutcome))
+                {
+                    finalHitResults[defender] = existinghit;
+                }
+            }
+        }
+
+        return finalHitResults;
+    }
+
     void ResolveAllHitResults(AttackInfo attackInfo)
     {
 
-        foreach (HitResolutionInfo hitResolutionInfo in attackInfo.PendingHitResults)
+        Dictionary<BlockController, HitResolutionInfo> finalHitResults = ResolveConflictingHitResults(attackInfo);
+
+        foreach (HitResolutionInfo hitResolutionInfo in finalHitResults.Values)
         {
             // do i need to chekc for hitOccurred?
             if (hitResolutionInfo.HitResultInfo.HitOccurred == false)
@@ -420,6 +455,26 @@ public class ActionManager : MonoBehaviour
             defenderHitOutcomeModifierUpgrade.ModifyHitOutcome(receiveHitContext, hitResultInfo);
         }
 
+
+    }
+
+
+    int GetHitOutcomePriority(HitOutcome outcome)
+    {
+        switch (outcome)
+        {
+            case HitOutcome.Broken:
+                return 2;
+
+            case HitOutcome.Captured:
+                return 1;
+
+            case HitOutcome.NoChange:
+                return 0;
+
+            default:
+                return 0;
+        }
 
     }
 

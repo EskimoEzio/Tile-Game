@@ -371,6 +371,8 @@ public class UpgradeManager : MonoBehaviour
     public void RemoveAllUpgrades()
     {
 
+        blockUpgrades.Clear();
+
         searchReplacementUpgrade = null;
         searchModifierUpgrades.Clear();
         eligibilityUpgrades.Clear();
