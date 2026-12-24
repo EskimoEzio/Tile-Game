@@ -129,6 +129,13 @@ public class UpgradeManager : MonoBehaviour
     }
 
 
+    private List<IPostHitUpgrade> postHitUpgrades = new();
+
+    public List<IPostHitUpgrade> GetPostHitUpgrades()
+    {
+        return postHitUpgrades;
+    }
+
     #endregion
 
     private void OnEnable()
@@ -292,8 +299,11 @@ public class UpgradeManager : MonoBehaviour
             {
                 defenderHitOutcomeModifierUpgrades.Add(hitOutcomeMod);
             }
+        }
 
-
+        if(upgrade is IPostHitUpgrade postHitMod)
+        {
+            postHitUpgrades.Add(postHitMod);
         }
 
     }
@@ -364,7 +374,10 @@ public class UpgradeManager : MonoBehaviour
 
         }
 
-
+        if (upgrade is IPostHitUpgrade postHitMod)
+        {
+            postHitUpgrades.Remove(postHitMod);
+        }
     }
 
 
@@ -384,7 +397,7 @@ public class UpgradeManager : MonoBehaviour
         receiveHitModifierUpgrades.Clear();
         attackerHitOutcomeModifierUpgrades.Clear();
         defenderHitOutcomeModifierUpgrades.Clear();
-
+        postHitUpgrades.Clear();
 
     }
 

@@ -21,8 +21,7 @@ public class ActionManager : MonoBehaviour
 
         PerformAllSideAttacks(attackInfo);
         ResolveAllHitResults(attackInfo);
-
-        // Resolve post hit effects
+        ApplyPostHitUpgrades(attackInfo);
 
         // Resolve post attack reactions
 
@@ -271,7 +270,7 @@ public class ActionManager : MonoBehaviour
 
                 if(GetHitOutcomePriority(hit.HitResultInfo.FinalOutcome) > GetHitOutcomePriority(existinghit.HitResultInfo.FinalOutcome))
                 {
-                    finalHitResults[defender] = existinghit;
+                    finalHitResults[defender] = hit;
                 }
             }
         }
@@ -282,15 +281,10 @@ public class ActionManager : MonoBehaviour
     void ResolveAllHitResults(AttackInfo attackInfo)
     {
 
-        Dictionary<BlockController, HitResolutionInfo> finalHitResults = ResolveConflictingHitResults(attackInfo);
+        attackInfo.FinalHitResults = ResolveConflictingHitResults(attackInfo);
 
-        foreach (HitResolutionInfo hitResolutionInfo in finalHitResults.Values)
+        foreach (HitResolutionInfo hitResolutionInfo in attackInfo.FinalHitResults.Values)
         {
-            // do i need to chekc for hitOccurred?
-            if (hitResolutionInfo.HitResultInfo.HitOccurred == false)
-            {
-                continue;
-            }
 
             switch (hitResolutionInfo.HitResultInfo.FinalOutcome)
             {
@@ -458,6 +452,40 @@ public class ActionManager : MonoBehaviour
 
     }
 
+
+    void ApplyPostHitUpgrades(AttackInfo attackInfo)
+    {
+
+        foreach(HitResolutionInfo pendingHit in attackInfo.PendingHitResults)
+        {
+            if (!pendingHit.HitResultInfo.HitOccurred) // skip if the hit did not actually occur
+            {
+                continue;
+            }
+            
+            // Attacker upgrades first - no priority system yet
+            foreach (IPostHitUpgrade postHitUpgrade in pendingHit.HitInfo.Attacker.upgradeManager.GetPostHitUpgrades())
+            {
+                if (postHitUpgrade.applyOnAttack)
+                {
+                    postHitUpgrade.PostHitBehaviour(attackInfo, pendingHit);
+                }  
+            }
+
+            // Then defender upgrades
+            foreach (IPostHitUpgrade postHitUpgrade in pendingHit.HitInfo.Defender.upgradeManager.GetPostHitUpgrades())
+            {
+                if (postHitUpgrade.applyOnDefend)
+                {
+                    postHitUpgrade.PostHitBehaviour(attackInfo, pendingHit);
+                }
+                
+            }
+        }
+
+
+        
+    }
 
     int GetHitOutcomePriority(HitOutcome outcome)
     {

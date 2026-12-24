@@ -1,19 +1,45 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+
+/// <summary>
+/// Contains information about an enitre attack, including Attacker, side attacks, pending hit results and final hit results
+/// </summary>
 public class AttackInfo
 {
     public BlockController Attacker;
     public List<SideAttackInfo> SideAttacks;
     public List<HitResolutionInfo> PendingHitResults; //this contains the hitInfo and the hitResultInfo
+    public Dictionary<BlockController, HitResolutionInfo> FinalHitResults;
 
     public AttackInfo(BlockController attacker) //at a later point i may wish to change this to accept a sideAttackInfo object so that i can do attacks in single directiosn - but that is unnecessaru at this point
     {
         Attacker = attacker;
         PendingHitResults = new List<HitResolutionInfo>();
+        FinalHitResults = new Dictionary<BlockController, HitResolutionInfo>();
+    }
+
+    /// <summary>
+    /// This function takes an individual hit and determintes if it was responsible for the final outcome
+    /// </summary>
+    /// <param name="hit"></param>
+    /// <returns></returns>
+    public bool IsSelectedHit(HitResolutionInfo hit)
+    {
+        BlockController defender = hit.HitInfo.Defender;
+
+        if(FinalHitResults.TryGetValue(defender, out HitResolutionInfo finalHit))
+        {
+            return finalHit == hit;
+        }
+
+        return false;
     }
 }
 
+/// <summary>
+/// Contains information about the attack performed by a single side of the attacking block, including direction and the targeted tiles
+/// </summary>
 public class SideAttackInfo
 {
     public GameTypes.DirectionEnum Direction;
@@ -27,6 +53,9 @@ public class SideAttackInfo
 
 }
 
+/// <summary>
+/// Contains a target tile
+/// </summary>
 public class TargetInfo
 {
     public Tile TargetTile;
@@ -39,6 +68,9 @@ public class TargetInfo
 
 }
 
+/// <summary>
+/// Contains information specific to the search, including the range abnd whether the search should stop at the first occupied tile
+/// </summary>
 public class SearchParameters
 {
     public int Range;
@@ -52,6 +84,9 @@ public class SearchParameters
     }
 }
 
+/// <summary>
+/// This contains information about an individual hit, including Attacker, defender, attack dir4ection and current attacking power
+/// </summary>
 public class HitInfo
 {
     public BlockController Attacker;
@@ -73,7 +108,7 @@ public class HitInfo
 }
 
 /// <summary>
-/// This holds the HitInfo aswell as the effective powers for teh attacker aand defender
+/// This holds the HitInfo aswell as the effective powers for the attacker aand defender
 /// </summary>
 public class ReceiveHitContext
 {
@@ -115,7 +150,7 @@ public class HitResultInfo
 }
 
 /// <summary>
-/// This contains the HitInfo aswell as the HitResultInfo
+/// This combines the information about an individual hit with its calculated result, HitInfo & HitResultInfo
 /// </summary>
 public class HitResolutionInfo
 {
@@ -127,4 +162,6 @@ public class HitResolutionInfo
         HitInfo = hitInfo;
         HitResultInfo = hitResultInfo;
     }
+
+
 }
