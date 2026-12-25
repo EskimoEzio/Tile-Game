@@ -161,7 +161,7 @@ public class BlockProperties : MonoBehaviour
         // print("momentum: " + BlockData.BlockName);
         // print("number of sides to modify: " + numberOfSides);
 
-        Debug.Assert(numberOfSides < 4, "Number of sides to modify is greater than 4");
+        Debug.Assert(numberOfSides <= 4, "Number of sides to modify is greater than 4");
         
         List<GameTypes.DirectionEnum> availableDirections = new List<GameTypes.DirectionEnum>(GameTypes.AllDirections);
 
@@ -169,7 +169,11 @@ public class BlockProperties : MonoBehaviour
         // This prevents it from adding power to any sides that are already at the power cap
         foreach(GameTypes.DirectionEnum direction in GameTypes.AllDirections)
         {
-            if(PowerDict[direction] >= maximumPower)
+            if (modifier > 0 && PowerDict[direction] >= maximumPower)
+            {
+                availableDirections.Remove(direction);
+            }
+            else if (modifier < 0 && PowerDict[direction] <= minimumPower)
             {
                 availableDirections.Remove(direction);
             }

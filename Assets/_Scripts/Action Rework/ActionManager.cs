@@ -22,6 +22,7 @@ public class ActionManager : MonoBehaviour
         PerformAllSideAttacks(attackInfo);
         ResolveAllHitResults(attackInfo);
         ApplyPostHitUpgrades(attackInfo);
+        ApplyPostAttackUpgrades(attackInfo);
 
         // Resolve post attack reactions
 
@@ -452,6 +453,26 @@ public class ActionManager : MonoBehaviour
 
     }
 
+    int GetHitOutcomePriority(HitOutcome outcome)
+    {
+        switch (outcome)
+        {
+            case HitOutcome.Broken:
+                return 2;
+
+            case HitOutcome.Captured:
+                return 1;
+
+            case HitOutcome.NoChange:
+                return 0;
+
+            default:
+                return 0;
+        }
+
+    }
+
+
 
     void ApplyPostHitUpgrades(AttackInfo attackInfo)
     {
@@ -487,21 +508,11 @@ public class ActionManager : MonoBehaviour
         
     }
 
-    int GetHitOutcomePriority(HitOutcome outcome)
+    void ApplyPostAttackUpgrades(AttackInfo attackInfo)
     {
-        switch (outcome)
+        foreach(IPostAttackUpgrade postAttackUpgrade in attackInfo.Attacker.upgradeManager.GetPostAttackUpgrades())
         {
-            case HitOutcome.Broken:
-                return 2;
-
-            case HitOutcome.Captured:
-                return 1;
-
-            case HitOutcome.NoChange:
-                return 0;
-
-            default:
-                return 0;
+            postAttackUpgrade.PostAttackBehaviour(attackInfo);
         }
 
     }

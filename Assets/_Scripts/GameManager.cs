@@ -204,4 +204,17 @@ public class GameManager : MonoBehaviour
 
     }
 
+    public HandManager GetHandForTeam(GameTypes.Team team)
+    {
+        foreach (HandManager hand in FindObjectsByType<HandManager>(FindObjectsSortMode.None))
+        {
+            if (hand.handTeam == team)
+            {
+                return hand;
+            }
+        }
+
+        return null;
+    }
+
 }

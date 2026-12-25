@@ -136,6 +136,13 @@ public class UpgradeManager : MonoBehaviour
         return postHitUpgrades;
     }
 
+    private List<IPostAttackUpgrade> postAttackUpgrades = new();
+
+    public List<IPostAttackUpgrade> GetPostAttackUpgrades()
+    {
+        return postAttackUpgrades;
+    }
+
     #endregion
 
     private void OnEnable()
@@ -306,6 +313,11 @@ public class UpgradeManager : MonoBehaviour
             postHitUpgrades.Add(postHitMod);
         }
 
+        if(upgrade is IPostAttackUpgrade postAttackMod)
+        {
+            postAttackUpgrades.Add(postAttackMod);
+        }
+
     }
 
 
@@ -313,7 +325,7 @@ public class UpgradeManager : MonoBehaviour
     {
         blockUpgrades.Remove(upgrade);
 
-        if (upgrade is ISearchReplacementUpgrade searchRep)
+        if (upgrade is ISearchReplacementUpgrade searchRep && searchReplacementUpgrade == searchRep)
         {
             searchReplacementUpgrade = null;
         }
@@ -329,7 +341,7 @@ public class UpgradeManager : MonoBehaviour
         }
 
 
-        if (upgrade is ISelectionSortUpgrade selSortMod)
+        if (upgrade is ISelectionSortUpgrade selSortMod && selectionSortUpgrade == selSortMod)
         {
             selectionSortUpgrade = null;
         }
@@ -378,6 +390,11 @@ public class UpgradeManager : MonoBehaviour
         {
             postHitUpgrades.Remove(postHitMod);
         }
+
+        if (upgrade is IPostAttackUpgrade postAttackMod)
+        {
+            postAttackUpgrades.Remove(postAttackMod);
+        }
     }
 
 
@@ -398,6 +415,7 @@ public class UpgradeManager : MonoBehaviour
         attackerHitOutcomeModifierUpgrades.Clear();
         defenderHitOutcomeModifierUpgrades.Clear();
         postHitUpgrades.Clear();
+        postAttackUpgrades.Clear();
 
     }
 

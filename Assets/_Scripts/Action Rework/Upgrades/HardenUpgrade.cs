@@ -14,6 +14,11 @@ public class HardenUpgrade : BlockUpgrade, IPostHitUpgrade
 
     public void PostHitBehaviour(AttackInfo attackInfo, HitResolutionInfo hitResolutionInfo)
     {
+        if(hitResolutionInfo.HitResultInfo.FinalOutcome == HitOutcome.Broken)
+        {
+            return;
+        }
+        
         hitResolutionInfo.HitInfo.Defender.BlockProperties.ModifyPower(powerIncreaseValue, hitResolutionInfo.HitInfo.AttackDirection.Invert());
     }
 }

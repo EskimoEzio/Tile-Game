@@ -11,7 +11,7 @@ public class HandManager : MonoBehaviour
 
     private List<GameObject> hand = new List<GameObject>();
     private BoxCollider2D handCollider;
-    private int maxHandSize = 3;
+    private int maxHandSize = 5;
     [SerializeField] private float blockGap = 0.1f;
     [SerializeField] private float gridHandGap = 0.3f;
     
@@ -50,7 +50,7 @@ public class HandManager : MonoBehaviour
         luck = 0; //this needs to be set to 0, becuase of when the hand is cloned, it copies the initial luck
 
         PositionHand();
-        DrawBlock(startingHandSize);
+        DrawStartingHands();
     }
 
     void PositionHand()
@@ -76,6 +76,18 @@ public class HandManager : MonoBehaviour
         //This sets the hand to the correct x position as well as y position. SO far this only works for the players hand not the enemy
         transform.position = new Vector2(xPos, yPos);
         
+    }
+
+    void DrawStartingHands()
+    {
+        int initialDrawCount = startingHandSize;
+
+        if (!GameUtilities.CheckTurnMatchTeam(TurnManager.Instance.CurrentTurn, handTeam))
+        {
+            initialDrawCount = Mathf.Max(0, initialDrawCount - 1);
+        }
+
+        DrawBlock(initialDrawCount);
     }
 
 
@@ -167,7 +179,7 @@ public class HandManager : MonoBehaviour
     }
 
     
-    void DrawBlock(int quant = 1) // this is a simple draw function that draws a random block, it picks from a list called library, but it is random and does not behave like an actual library
+    public void DrawBlock(int quant = 1) // this is a simple draw function that draws a random block, it picks from a list called library, but it is random and does not behave like an actual library
     {
         // if ever i want to make an ondraw event, i think it should instead be called inside the loop. so that draw3 is treated as 3 sets of draw 1. Although this may need to change
 

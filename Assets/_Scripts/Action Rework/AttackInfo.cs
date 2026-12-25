@@ -35,6 +35,47 @@ public class AttackInfo
 
         return false;
     }
+
+    /// <summary>
+    /// Checks to see if a given outcome was one of the final selected outcomes of an attack
+    /// </summary>
+    /// <param name="hitOutcome"></param>
+    /// <returns></returns>
+    public bool ContainsFinalOutcome(HitOutcome hitOutcome)
+    {
+        foreach (HitResolutionInfo hitResolutionInfo in FinalHitResults.Values)
+        {
+            if (hitResolutionInfo.HitResultInfo.FinalOutcome == hitOutcome)
+            {
+                return true;
+
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Checks howmany times a given outcome appears in list of final outcomes of an attack
+    /// </summary>
+    /// <param name="hitOutcome"></param>
+    /// <returns></returns>
+    public int CountFinalOutcomes(HitOutcome hitOutcome)
+    {
+        int count = 0;
+
+        foreach (HitResolutionInfo hitResolutionInfo in FinalHitResults.Values)
+        {
+            if (hitResolutionInfo.HitResultInfo.FinalOutcome == hitOutcome)
+            {
+                count++;
+
+            }
+        }
+
+        return count;
+    }
+
 }
 
 /// <summary>
